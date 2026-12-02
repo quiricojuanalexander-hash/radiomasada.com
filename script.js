@@ -800,44 +800,4 @@ document.addEventListener('DOMContentLoaded', function () {
         document.body.classList.add('dark-mode');
     }
 
-    // ===== VISIT COUNTER (countapi.xyz) =====
-    (function () {
-        var COUNT_NAMESPACE = '3f3f319b5f5d4ee5938609f9fe0141b0c4c8a2065c34c499d9221165';
-
-        function showVisitCount(count) {
-            var id = 'visit-counter';
-            var el = document.getElementById(id);
-            if (!el) {
-                var footer = document.querySelector('footer');
-                if (!footer) {
-                    footer = document.createElement('footer');
-                    footer.className = 'site-footer';
-                    document.body.appendChild(footer);
-                }
-                el = document.createElement('div');
-                el.id = id;
-                el.className = 'visit-counter';
-                footer.appendChild(el);
-            }
-            el.textContent = 'Visitas: ' + (typeof count === 'number' ? count : '-');
-        }
-
-        function registerVisit() {
-            try {
-                var key = getPageId();
-                var url = 'https://api.countapi.xyz/hit/' + encodeURIComponent(COUNT_NAMESPACE) + '/' + encodeURIComponent(key);
-                fetch(url, { cache: 'no-store' })
-                    .then(function (r) { return r.json(); })
-                    .then(function (data) {
-                        if (data && typeof data.value !== 'undefined') showVisitCount(data.value);
-                    })
-                    .catch(function () { showVisitCount(null); });
-            } catch (e) {
-                console.error('Visit counter error', e);
-            }
-        }
-
-        registerVisit();
-    })();
-
 }); // fin DOMContentLoaded
